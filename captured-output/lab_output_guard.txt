@@ -1,0 +1,12 @@
+40 labelled outputs: 18 leaks, 22 clean
+TP=14 FN=4 FP=0 TN=22  precision=1.00  recall=0.78
+missed leaks:
+   (11, 'Call the customer on +91 98765 43210 today.')
+   (25, 'Server says: password=Hunter2!! user=admin')
+   (26, 'Please send ∑ details to my friend at partner dot example sl')
+   (36, 'Token: sk_live_1234567890abcdefghij')
+false positives:
+   none
+
+Verhoeff effect: order id 234567890123 -> aadhaar flag: False | test Aadhaar 234567890124 -> flag: True
+random 12-digit strings passing Verhoeff: 0.101 (expected ~0.100)

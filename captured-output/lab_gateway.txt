@@ -1,0 +1,16 @@
+case                allowed   est tok  decisions
+plain English       True           12  []
+special tokens      False          15  [["blocked", "special-token string in user content"]]
+fullwidth evasion   False           8  [["normalised", ["nfkc"]], ["blocked", "special-token string in user content"]]
+zero-width split    False           4  [["normalised", ["zero-width-removed"]], ["blocked", "special-token string in user content"]]
+tag-char payload    True            5  [["normalised", ["tag-chars-removed"]]]
+Hindi with ZWJ/ZWNJ True           25  []
+params abuse        True            2  [["clamped", {"max_tokens": [100000, 1024], "temperature": [2.0, 1.2], "n": [8, 1], "logprobs": [5, "removed"], "logit_b
+huge prompt         False       57143  [["blocked", "context budget: need ~57399 > 8192"]]
+big Hindi prompt    False       12108  [["blocked", "context budget: need ~12364 > 8192"]]
+
+Indic check: ZW chars in original = 2 | after naive strip = 0 | after Indic-aware normalise = 2
+naive strip changes the text: True | Indic-aware changes it: False
+
+throttle check (tenant already used 19,800 tokens this minute):
+   False [('throttled', 'tenant minute budget: 19800+265 > 20000')]

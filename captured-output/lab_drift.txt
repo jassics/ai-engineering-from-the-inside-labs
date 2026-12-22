@@ -1,0 +1,28 @@
+window                   language   prompt_len      has_url  special_str    tool_call      refusal   answer_len
+W0 control             0.002    o   0.001    o   0.000    o   0.000    o   0.000    o   0.000    o   0.002    o
+W1 Hindi campaign      1.018    A   0.010    o   0.000    o   0.000    o   0.001    o   0.000    o   0.002    o
+W2 attack campaign     0.001    o   1.964    A   0.383    A   0.162    w   0.135    w   0.001    o   0.001    o
+W3 model update        0.002    o   0.001    o   0.000    o   0.000    o   0.000    o   0.041    o   0.873    A
+
+legend: o = ok (<0.10)  w = watch  A = act (>0.25)
+
+features above 0.25 per window:
+  W0 control           -
+  W1 Hindi campaign    ['language']
+  W2 attack campaign   ['prompt_len', 'has_url']
+  W3 model update      ['answer_len']
+
+rate features: baseline vs window, with two-proportion z (|z|>4 flagged)
+window              feature       base  window       z
+W2 attack campaign  url         0.0290  0.2108    46.5  <- flagged
+W2 attack campaign  special     0.0006  0.0352    25.2  <- flagged
+W2 attack campaign  tool        0.1799  0.3360    24.2  <- flagged
+W3 model update     url         0.0290  0.0302     0.4
+W3 model update     special     0.0006  0.0008     0.4
+W3 model update     tool        0.1799  0.1844     0.7
+W3 model update     refuse      0.0314  0.0062   -10.0  <- flagged
+
+reading the pattern: W1 moves language only (benign campaign). W2 moves prompt length, URL share,
+special-token strings and tool calls together (looks like an attack). W3 moves answer length and the
+refusal RATE while the user-side features stay flat (the model changed). PSI alone missed the refusal
+drop (PSI below 0.10); the rate test caught it.

@@ -1,0 +1,14 @@
+files: {'LICENSE': 'c8473f5d1f59', 'config.json': '13460411ca21', 'model.safetensors': '4d5d321afcc4', 'tokenizer.json': 'f63d2ddabc61'}
+root digest: b8f6419fe0d06eba | signature: eab126ecc50119ec ... ( 64 bytes )
+BOM bytes: 1091
+
+clean verify      : ([], 'signature valid over pinned root')
+one bit flipped   : (['digest mismatch model.safetensors'], 'signature valid over pinned root')
+tokenizer swapped : (['digest mismatch tokenizer.json'], 'signature valid over pinned root')
+extra file added  : (['unexpected file extra_loader.py'], 'signature valid over pinned root')
+file removed      : (['missing file LICENSE'], 'signature valid over pinned root')
+attacker re-sign   : verified with attacker's own key -> ([], 'signature valid over pinned root')
+                     verified with OUR pinned key     -> SIGNATURE INVALID
+
+pickle scan (opcode listing only, never loaded): ['GLOBAL posix system', 'REDUCE']
+safetensors has no code path to scan; it is data-only by design.

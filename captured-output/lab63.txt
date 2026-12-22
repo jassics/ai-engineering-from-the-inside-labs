@@ -1,0 +1,11 @@
+per-key scoring, threshold 5.0
+  normal  keys=300  flagged=  0  median score=  0.2
+  noisy   keys=  1  flagged=  1  median score= 21.3
+  slow    keys= 40  flagged=  0  median score=  4.5
+
+per-organisation scoring on pooled traffic (size-free features)
+  normal  orgs=100  flagged=  0
+  noisy   orgs=  1  flagged=  1
+  slow    orgs=  1  flagged=  1
+highest organisation scores: orgX=19.6, orgY=9.3, org18=0.7
+orgY pooled: 1436 requests, topic coverage 0.97, normal median coverage 0.09

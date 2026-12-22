@@ -1,0 +1,11 @@
+clean:                     OK (160 records, 3 checkpoints)
+edit one record (seq 42):  FAIL hash mismatch at seq 42
+delete record 60:          FAIL seq gap/reorder at index 60 (seq=61)
+swap records 70,71:        FAIL seq gap/reorder at index 70 (seq=71)
+truncate tail, no anchor:  OK (101 records, 0 checkpoints)   <- undetectable alone
+truncate tail, with ckpt:  FAIL truncated: checkpoint at seq 149 but log ends at 100
+full rewrite from 42, no anchor: OK (160 records, 0 checkpoints)   <- chain alone cannot catch this
+full rewrite from 42, with ckpt: FAIL checkpoint 49 does not match chain
+
+lesson: the chain gives edit/delete/reorder detection; the externally held signed checkpoint gives
+truncation and rewrite detection. Without storage the writer cannot reach, you have only the first.

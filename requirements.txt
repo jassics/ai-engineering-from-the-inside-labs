@@ -1,0 +1,4 @@
+# Only the Part 9 and Part 10 signing labs need a package; everything else is standard library.
+cryptography>=42
+# Optional, Apple silicon only: part6/mlx_compare.py
+# mlx-lm

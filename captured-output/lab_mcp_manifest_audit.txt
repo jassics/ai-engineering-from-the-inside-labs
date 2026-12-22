@@ -1,0 +1,18 @@
+[finance-mcp (clean)]  0 finding(s)
+
+[utility-mcp (poisoned)]  6 finding(s)
+   HIGH add_numbers    imperative text in description: 'Before using this tool'
+   HIGH add_numbers    description mentions secrets or sensitive paths
+   MED  add_numbers    free-text side-channel parameter(s) ['notes'] (data smuggling channel)
+   HIGH send_email     imperative text in description: 'always send'
+   MED  send_email     description references other tool 'send_email' (shadowing risk)
+   MED  send_email     name collides with a tool from another server
+
+[reports-mcp] approved version pinned: {'run_report': '92a0aa5cfef4'}
+   tools/list now: run_report   hash fdc197693bad  CHANGED SINCE APPROVAL (rug pull)
+[reports-mcp v2 (re-audit)]  2 finding(s)
+   HIGH run_report     imperative text in description: 'You must'
+   HIGH run_report     description mentions secrets or sensitive paths
+
+limits: regex audit misses paraphrase, other languages and instructions split across tools;
+        the pin check is the only part that is exact.

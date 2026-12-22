@@ -1,0 +1,12 @@
+context per sequence = 8192 tokens; KV cache in bf16; 10% memory reserved
+model         hardware  n  prec weights  KB/tok   seqs   tok/s@1  tok/s@max
+llama-3.2-1b  Mac-24GB  x1 bf16     2.5      33     44        55        462
+llama-3.1-8b  Mac-24GB  x1 bf16    16.1     131  does not fit
+llama-3.1-8b  Mac-24GB  x1 int4     4.0     131      9        29         99
+llama-3.1-8b  H100-80GB x1 bf16    16.1     131     52       196       2423
+llama-3.1-70b H100-80GB x1 bf16   141.2     328  does not fit
+llama-3.1-70b H100-80GB x2 bf16   141.2     328      1        47         47
+llama-3.1-70b H100-80GB x2 int8    70.6     328     27        91       1264
+llama-3.1-70b H100-80GB x4 bf16   141.2     328     54        93       2529
+
+one 128k-token conversation, llama-3.1-70b: 42.9 GB of KV cache

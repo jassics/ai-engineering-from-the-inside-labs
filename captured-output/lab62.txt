@@ -1,0 +1,6 @@
+8 candidate prompts, 640 tokens, chance = 12.5%, 2000 trials each
+noise sigma    shared    scoped  shared+pad   mean TTFT shared / pad (ms)
+       0.02    100.0%     11.2%       12.3%     75.4 /  147.9
+       0.10    100.0%     12.6%       13.4%     75.7 /  147.9
+       0.25     99.6%     12.4%       14.9%     77.8 /  148.0
+       0.50     80.9%     13.2%       13.8%     84.7 /  152.6
